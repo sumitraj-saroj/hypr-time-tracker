@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Usage Tracker",
+  "description": "Tracks active website domain and reports to the local usage-tracker daemon.",
+  "version": "0.1.0",
+
+  "permissions": ["tabs", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:9876/*"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Usage Tracker"
+  }
+}
