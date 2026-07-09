@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usage Tracker — Dashboard</title>
+  <meta name="description" content="Personal usage tracking dashboard — see where your time goes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="url(#g1)" stroke-width="2"/>
+            <path d="M12 6v6l4 2" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h1>Usage Tracker</h1>
+      </div>
+      <div class="header-right">
+        <span class="status-badge" id="status-badge">
+          <span class="status-dot"></span>
+          <span id="status-text">Connected</span>
+        </span>
+        <span class="last-updated" id="last-updated"></span>
+      </div>
+    </header>
+
+    <!-- Tab bar -->
+    <nav class="tab-bar">
+      <button class="tab active" data-view="today">Today</button>
+      <button class="tab" data-view="week">This Week</button>
+    </nav>
+
+    <!-- Stats row -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Total tracked</span>
+        <span class="stat-value" id="stat-total">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Apps used</span>
+        <span class="stat-value" id="stat-apps">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Sites visited</span>
+        <span class="stat-value" id="stat-sites">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Top time sink</span>
+        <span class="stat-value stat-highlight" id="stat-top">—</span>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Top 5 -->
+      <section class="card" id="top5-section">
+        <h2>Top 5 Time Sinks</h2>
+        <div class="bar-list" id="top5-bars"></div>
+        <div class="empty-state" id="top5-empty" style="display:none;">
+          No data yet — start using your computer!
+        </div>
+      </section>
+
+      <!-- App breakdown -->
+      <section class="card" id="apps-section">
+        <h2>Apps</h2>
+        <div class="bar-list" id="app-bars"></div>
+        <div class="empty-state" id="apps-empty" style="display:none;">
+          No app usage recorded.
+        </div>
+      </section>
+
+      <!-- Site breakdown -->
+      <section class="card" id="sites-section">
+        <h2>Websites</h2>
+        <div class="bar-list" id="site-bars"></div>
+        <div class="empty-state" id="sites-empty" style="display:none;">
+          No website usage recorded. Install the browser extension!
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
